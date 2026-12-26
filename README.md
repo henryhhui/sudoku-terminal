@@ -1,41 +1,102 @@
-ENGG1330 SUDOKU
+# Sudoku Terminal
 
-A Sudoku game implemented in Python. Play Sudoku, solve puzzles, and challenge your logic skills!
+![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
+![License](https://img.shields.io/badge/license-MIT-green)
+![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Linux-lightgrey)
 
-Table of Contents:
-- Introduction
-- Features
-- Usage
-- Game Instructions
-- Acknowledgement
+A focused, terminal-based Sudoku game built with Python and the standard
+library `curses` interface. It generates valid puzzles with unique solutions,
+tracks elapsed time, validates moves, and provides accessible visual cues for
+active rows, columns, 3×3 sections, and matching numbers.
 
-Introduction:
-The Sudoku game is a classic logic-based puzzle game where the player needs to fill a 9x9 grid with numbers from 1 to 9.
-Each row, column, and 3x3 sub-grid must contain all numbers from 1 to 9 without repetition.
-This implementation allows players to interact with the game, input their moves, and solve puzzles.
+## Features
 
-Features:
-- Sudoku board generation with different difficulty levels.
-- Interactive gameplay with move validation.
-- Timer to track the elapsed time.
-- Color-coded display for a better visual experience.
-- Ability to quit the game at any time.
-- Congratulatory message upon solving the puzzle.
+- Easy, Medium, and Hard difficulty levels
+- Randomly generated puzzles with exactly one solution
+- Backtracking-based puzzle generation and validation
+- Arrow-key navigation
+- Live elapsed-time display
+- Row, column, and 3×3 move highlighting
+- Fixed, entered, empty, selected, and matching-value styles
+- Conflict feedback and fixed-value protection
+- Unicode line-grid display
+- No runtime dependencies outside the Python standard library
 
-Usage:
-To start the Sudoku game, run the following command:
-    python main.py
-Follow the on-screen instructions to choose the difficulty level and play the game.
-Input your moves by entering the row, column, and number.
-To quit the game, enter "Q" when prompted for a move.
+## Requirements
 
-Game Instructions:
-1. Fill empty cells ('_') with numbers from 1 to 9.
-2. Enter row, column, and number (e.g. 3 5 7).
-3. Enter the number 0 to delete number you input (e.g. 4 3 0).
-4. Enter 'Q' to exit the game.
-5. Increase the terminal size for a better experience.
-6. Select difficulty from 1 to 3 and start game.
+- Python 3.10 or newer
+- macOS or Linux
+- A terminal at least 62 columns wide and 28 rows high
+- A terminal that supports curses and ANSI color
 
-Acknowledgement:
-The project uses GenAI tools to help debug code.
+Windows support is not included because the standard-library `curses`
+implementation differs across platforms.
+
+## Installation
+
+```bash
+git clone https://github.com/henryhhui/sudoku-terminal.git
+cd sudoku-terminal
+```
+
+No third-party packages are required.
+
+## Run
+
+```bash
+python3 main.py
+```
+
+Select a difficulty and use the arrow keys to move the cursor.
+
+## Controls
+
+| Key | Action |
+| --- | --- |
+| Arrow keys | Move the selected cell |
+| `1`–`9` | Enter a number |
+| `0` or Backspace | Clear an editable cell |
+| `Q` | Quit |
+
+## How to Play
+
+Complete the 9×9 grid so every:
+
+- Row contains 1–9 exactly once
+- Column contains 1–9 exactly once
+- 3×3 section contains 1–9 exactly once
+
+Dots represent empty cells. White values are fixed puzzle values. Green values
+are entries made during the game. The yellow cursor identifies the active cell,
+and magenta highlights matching numbers.
+
+## Testing
+
+Run all unit tests:
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+The tests cover unique-solution generation, move validation, board completion,
+difficulty blanks, border geometry, and active-section behavior.
+
+## Project Structure
+
+```text
+sudoku-terminal/
+├── main.py          # Application entry point and game implementation
+├── tests/
+│   └── test_main.py # Unit tests
+├── README.md
+├── LICENSE
+└── .gitignore
+```
+
+## License
+
+Released under the [MIT License](LICENSE).
+
+## Author
+
+Created by [Henry Hui](https://github.com/henryhhui).
