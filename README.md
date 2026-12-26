@@ -1,26 +1,27 @@
 # Sudoku Terminal
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
-![License](https://img.shields.io/badge/license-MIT-green)
-![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Linux-lightgrey)
+A terminal-based Sudoku game built with Python and `curses`. The project
+generates uniquely solvable puzzles, validates player moves, tracks elapsed
+time, and provides clear visual cues for the active row, column, 3×3 section,
+and matching values.
 
-A focused, terminal-based Sudoku game built with Python and the standard
-library `curses` interface. It generates valid puzzles with unique solutions,
-tracks elapsed time, validates moves, and provides accessible visual cues for
-active rows, columns, 3×3 sections, and matching numbers.
+## Overview
+
+Sudoku Terminal combines backtracking-based puzzle generation with unique-solution
+verification, terminal UI design, move validation, and unit-tested game logic.
+The project has no third-party runtime dependencies.
 
 ## Features
 
-- Easy, Medium, and Hard difficulty levels
-- Randomly generated puzzles with exactly one solution
-- Backtracking-based puzzle generation and validation
+- Easy, Medium, and Hard difficulty modes
+- Random puzzles with exactly one solution
 - Arrow-key navigation
 - Live elapsed-time display
-- Row, column, and 3×3 move highlighting
+- Active row, column, and 3×3 section highlighting
+- Matching-number highlighting
 - Fixed, entered, empty, selected, and matching-value styles
 - Conflict feedback and fixed-value protection
-- Unicode line-grid display
-- No runtime dependencies outside the Python standard library
+- Unicode line-grid and terminal-safe rendering
 
 ## Requirements
 
@@ -47,7 +48,7 @@ No third-party packages are required.
 python3 main.py
 ```
 
-Select a difficulty and use the arrow keys to move the cursor.
+Select a difficulty with the arrow keys and press Enter to start.
 
 ## Controls
 
@@ -68,7 +69,16 @@ Complete the 9×9 grid so every:
 
 Dots represent empty cells. White values are fixed puzzle values. Green values
 are entries made during the game. The yellow cursor identifies the active cell,
-and magenta highlights matching numbers.
+and magenta highlights matching values.
+
+## Puzzle Verification
+
+The generator creates a complete valid board using backtracking, removes cells,
+and checks that the puzzle still has exactly one solution. This prevents
+unsolvable puzzles and puzzles with multiple valid answers.
+
+Completion is verified against the generated solution rather than only checking
+whether all cells are filled.
 
 ## Testing
 
@@ -78,14 +88,19 @@ Run all unit tests:
 python3 -m unittest discover -s tests -v
 ```
 
-The tests cover unique-solution generation, move validation, board completion,
-difficulty blanks, border geometry, and active-section behavior.
+The test suite covers:
+
+- Unique-solution puzzle generation
+- Board completion and wrong-solution detection
+- Difficulty-specific blank counts
+- Row, column, and 3×3 move validation
+- Border geometry and active-section behavior
 
 ## Project Structure
 
 ```text
 sudoku-terminal/
-├── main.py          # Application entry point and game implementation
+├── main.py          # Game logic, puzzle generation, and terminal interface
 ├── tests/
 │   └── test_main.py # Unit tests
 ├── README.md
@@ -97,6 +112,10 @@ sudoku-terminal/
 
 Released under the [MIT License](LICENSE).
 
-## Author
+## Acknowledgements
 
-Created by [Henry Hui](https://github.com/henryhhui).
+This project originated from a group project for **ENGG1330 Computer
+Programming I**, a course at **The University of Hong Kong (HKU)**.
+
+The project was further refactored and redesigned by
+[Henry Hui](https://github.com/henryhhui).
